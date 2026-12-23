@@ -86,14 +86,17 @@ main :is(.box,button:not(.help,.remove),a.black,input:not(.box input),textarea),
 @supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){
  main,#board,#board.darkGlass,#panel .wish,#board.darkGlass .wish,#close,main .black,#formats button[aria-pressed],#gifts button[aria-pressed]{--glass:var(--solid)!important}
 }
+#saveGame{margin-top:10px;width:100%}
+#saveGame:disabled{opacity:.55}
+#editorStatus{margin:0 0 18px;line-height:1.5}
 </style>
-<main hidden><h1 class="logo">GiFT_A_GaMe</h1><div class="row top"><label>Имя именинника<input id="who" class="line" placeholder=" " maxlength="36"></label><label>Сколько лет<input class="line" placeholder=" " inputmode="numeric" maxlength="2" id="age"></label></div>
+<main hidden><h1 class="logo">GiFT_A_GaMe</h1><div hidden id="editorStatus" role="status"></div><div class="row top"><label>Имя именинника<input id="who" class="line" placeholder=" " maxlength="36"></label><label>Сколько лет<input class="line" placeholder=" " inputmode="numeric" maxlength="2" id="age"></label></div>
 <section class="files"><div class="tiny">Загрузи все материалы без фона в формате PNG</div><div class="grid" id="uploads"></div><p id="tip" hidden>Выбери до трёх картинок. Они будут лететь по очереди, собирать нужно все.</p></section>
 <div class="grid settings"><div>Цвет текста<br>и цифр<label class="box"><span id="hex">#D9D9D9</span><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjEwIiBoZWlnaHQ9IjExLjg2NjgiIHZpZXdCb3g9IjAgMCAxMCAxMS44NjY4IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBpZD0iSWNvbiIgZD0iTTQuOTk3MTkgMC41TDguMTgwOTQgMy42ODM3NUM4LjgxMDU3IDQuMzEyOTcgOS4yMzk0NCA1LjExNDc4IDkuNDEzMzIgNS45ODc3OEM5LjU4NzE5IDYuODYwNzcgOS40OTgyNSA3Ljc2NTcyIDkuMTU3NzQgOC41ODgxNkM4LjgxNzIzIDkuNDEwNiA4LjI0MDQ2IDEwLjExMzYgNy41MDAzNyAxMC42MDgyQzYuNzYwMjkgMTEuMTAyOCA1Ljg5MDE0IDExLjM2NjggNSAxMS4zNjY4QzQuMTA5ODYgMTEuMzY2OCAzLjIzOTcxIDExLjEwMjggMi40OTk2MyAxMC42MDgyQzEuNzU5NTQgMTAuMTEzNiAxLjE4Mjc3IDkuNDEwNiAwLjg0MjI2MiA4LjU4ODE2QzAuNTAxNzU1IDcuNzY1NzIgMC40MTI4MTIgNi44NjA3NyAwLjU4NjY4NCA1Ljk4Nzc4QzAuNzYwNTU3IDUuMTE0NzggMS4xODk0MyA0LjMxMjk3IDEuODE5MDYgMy42ODM3NUw0Ljk5NzE5IDAuNVoiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlPSIjMUUxRTFFIi8+Cjwvc3ZnPgo=" width="10" height="12" alt=""><input id="color" type="color" value="#d9d9d9" aria-label="Цвет текста, цифр и контроллера"></label></div>
 <div>Кастомный<br>шрифт<label class="box"><span class="tiny" id="fontname">.OTF или .TTF</span><img src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiB2aWV3Qm94PSIwIDAgMTYgMTYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJVcGxvYWQiPgo8cGF0aCBpZD0iSWNvbiIgZD0iTTE0IDEwVjEyLjY2NjdDMTQgMTMuMDIwMyAxMy44NTk1IDEzLjM1OTQgMTMuNjA5NSAxMy42MDk1QzEzLjM1OTQgMTMuODU5NSAxMy4wMjAzIDE0IDEyLjY2NjcgMTRIMy4zMzMzM0MyLjk3OTcxIDE0IDIuNjQwNTcgMTMuODU5NSAyLjM5MDUyIDEzLjYwOTVDMi4xNDA0OCAxMy4zNTk0IDIgMTMuMDIwMyAyIDEyLjY2NjdWMTBNNC42NjY2NyA1LjMzMzMzTDggMkwxMS4zMzMzIDUuMzMzMzNNOCAyVjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZT0iIzFFMUUxRSIvPgo8L2c+Cjwvc3ZnPgo=" width="16" alt=""><input type="file" id="font" accept=".otf,.ttf" aria-label="Кастомный шрифт"></label><button class="remove" hidden id="clearfont">убрать</button></div><div class="musicField">Музыка<button id="music" class="switch" role="switch" aria-label="Музыка" aria-checked="true"><span>вкл</span><i></i></button></div></div>
 
 <section class="text"><label>Подпись на главном экране<input id="title" maxlength="40" placeholder="до 40 символов"></label><label>Пожелание (в конце)<textarea id="note" maxlength="150" placeholder="до 150 символов"></textarea></label></section>
-<div class="row actions"><button id="preview">просмотр игры</button><button class="black" id="share">поделиться игрой</button></div><div id="message" role="status"></div><div hidden id="result">Как поделиться игрой?
+<div class="row actions"><button id="preview">просмотр игры</button><button class="black" id="share">поделиться игрой</button></div><button hidden id="saveGame">сохранить игру</button><div id="message" role="status"></div><div hidden id="result">Как поделиться игрой?
 <div class="row" id="formats"><button id="asGift" aria-pressed="false">В смайлике</button><button id="asLink" aria-pressed="false">Ссылкой</button></div>
 <div hidden id="giftPanel"><div class="row" id="gifts" aria-label="Выбери смайлик"></div>
 <button class="black" id="giftCopy">Скопировать смайлик</button>
@@ -158,6 +161,20 @@ async function savedItem(src){
 async function loadFont(src){if(!src)return;const face=await new FontFace('Birthday','url('+src+')').load();document.fonts.add(face);return face}
 function editor(){
 main.hidden=false;main.oninput=reset;
+const query=new URLSearchParams(location.search),editing=query.get('edit'),copying=query.get('copy');
+const renders=[];
+let currentId=null,loading=!!(editing||copying);
+const status=$('editorStatus'),save=$('saveGame');
+function telegramMode(){
+ const app=window.Telegram?.WebApp;
+ if(app?.initData){
+   save.hidden=false;
+   app.ready();app.expand();
+ }
+}
+telegramMode();
+window.addEventListener('gift-telegram-ready',telegramMode);
+
 ['Персонаж','Предмет','Фон'].forEach((title,n)=>{
 let box=document.createElement('div');$('uploads').append(box);
 box.innerHTML=title+(n===1?'<button class="help" aria-label="О предметах"><img src="'+helpIcon+'" width="10" alt=""></button>':'')+'<label class="box square"><img width="16" src="'+uploadIcons[n]+'" alt=""><span class="tiny">'+(n===1?'до 3х изображений':'1 изображение')+'</span><input type=file accept="image/png,image/jpeg,image/webp" aria-label="'+title+'" '+(n===1?'multiple':'')+'></label><button class="remove" hidden>убрать</button>';
@@ -165,11 +182,11 @@ if(n===1)box.querySelector('.help').onclick=()=>$('tip').hidden=!$('tip').hidden
 let input=box.querySelector('input'),remove=box.querySelector('.remove'),label=input.parentElement;
 function render(files){if(!n)hero=files[0]||'';if(n===1)items=files;if(n===2)bg=files[0]||'';label.querySelectorAll('.thumb').forEach(i=>i.remove());label.firstChild.hidden=label.children[1].hidden=!!files.length;remove.hidden=!files.length;
 files.forEach(src=>{let i=image(src,label);i.className='thumb';i.style.height=84/files.length+'px';i.style.pointerEvents='none'});reset()}
-remove.onclick=()=>render([]);input.onchange=async()=>{const files=Array.from(input.files);input.value='';if(!files.length)return;if(files.length>3)return msg('Выбери до трёх предметов.');busy++;input.disabled=true;try{let list=[];for(let f of files)list.push(await compress(f,n===2?1500:640,n===1));render(list)}catch(err){msg(err.message==='empty'?'На картинке нет видимого предмета.':'Не удалось загрузить картинку. Попробуй PNG или JPEG меньшего размера.')}finally{busy--;input.disabled=false}}});
+renders.push(render);remove.onclick=()=>render([]);input.onchange=async()=>{const files=Array.from(input.files);input.value='';if(!files.length)return;if(files.length>3)return msg('Выбери до трёх предметов.');busy++;input.disabled=true;try{let list=[];for(let f of files)list.push(await compress(f,n===2?1500:640,n===1));render(list)}catch(err){msg(err.message==='empty'?'На картинке нет видимого предмета.':'Не удалось загрузить картинку. Попробуй PNG или JPEG меньшего размера.')}finally{busy--;input.disabled=false}}});
 $('font').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';busy++;try{if(!/\.(otf|ttf)$/i.test(f.name)||f.size>2000000)throw Error();const src=await new Promise((ok,no)=>{let r=new FileReader;r.onload=()=>ok('data:font/'+f.name.slice(-3).toLowerCase()+';base64,'+r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(f)});let face=await loadFont(src);document.fonts.delete(face);font=src;$('fontname').textContent=f.name;$('clearfont').hidden=false;reset()}catch{msg('Выбери рабочий OTF или TTF до 2 МБ.')}finally{busy--}};
 $('clearfont').onclick=()=>{font='';$('fontname').textContent='.OTF или .TTF';$('clearfont').hidden=true;reset()};
 let chosenColor='';$('color').oninput=e=>{chosenColor=e.target.value;$('hex').textContent=e.target.value.toUpperCase();$('hex').parentNode.style.borderColor=e.target.value};
-function config(){if(busy){msg('Загрузка…');return}let goal=Number($('age').value.trim()||15);if(!Number.isInteger(goal)||goal<1||goal>99){msg('Укажи возраст от 1 до 99.');return}return {music:$('music').getAttribute('aria-checked')==='true',name:$('who').value.trim(),title:$('title').value.trim(),note:$('note').value.trim(),goal,hero,items,bg,font,pad,color:chosenColor||'#ffffff'}}
+function config(){if(loading)return;if(busy){msg('Загрузка…');return}let goal=Number($('age').value.trim()||15);if(!Number.isInteger(goal)||goal<1||goal>99){msg('Укажи возраст от 1 до 99.');return}return {music:$('music').getAttribute('aria-checked')==='true',name:$('who').value.trim(),title:$('title').value.trim(),note:$('note').value.trim(),goal,hero,items,bg,font,pad,color:chosenColor||'#ffffff'}}
 $('preview').onclick=()=>{let g=config();if(g)openGame(g)};
 $('close').onclick=()=>{cancelAnimationFrame(frame);$('play').hidden=true;gameMode(false);soundState(false);started=false;main.hidden=false;board.replaceChildren();if(activeFont)document.fonts.delete(activeFont)};
 let emoji='🎁',savedId,canPrepare;
@@ -217,8 +234,65 @@ $('giftCopy').onclick=async()=>{
    $('giftHint').append(link);reveal()
  }
 };
-$('share').onclick=async()=>{let g=config();if(!g)return;const body=JSON.stringify(g);if(body.length>6990000)return msg('Файлы слишком большие. Уменьши размер фона или шрифта.');let v=rev;$('share').disabled=true;msg('Сохраняю…');try{let res=await fetch(api+'/games',{method:'POST',headers:{'content-type':'application/json'},body});if(!res.ok)throw Error();let {id,canPrepare:ready}=await res.json();if(v!==rev)return;let url=api?location.origin+location.pathname+'?game='+id:location.origin+'/g/'+id;
-canPrepare=ready;savedId=id;selectFormat(null);$('url').value=url;$('send').href='https://t.me/share/url?url='+encodeURIComponent(url);msg('');$('result').hidden=false;reveal()}catch{msg('Не получилось сохранить игру. Попробуй ещё раз.')}finally{$('share').disabled=false}};
+function banner(text){status.hidden=false;status.textContent=text}
+async function restore(){
+ main.inert=true;banner('Открываю игру…');
+ try{
+   const id=editing||copying;
+   if(!/^[a-f0-9]{32}$/.test(id))throw Error();
+   if(editing&&!window.Telegram?.WebApp?.initData){
+     await new Promise(ok=>{window.addEventListener('gift-telegram-ready',ok,{once:true});setTimeout(ok,5000)})
+   }
+   const res=editing?await fetch(api+'/owned',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id,initData:window.Telegram?.WebApp?.initData})}):await fetch(api+'/games/'+id);
+   if(!res.ok)throw Error();
+   const g=await res.json();
+   if(g.theme)throw Error();
+   $('who').value=g.name;$('age').value=g.goal;$('title').value=g.title;$('note').value=g.note;
+   $('color').value=g.color;$('color').dispatchEvent(new Event('input'));
+   pad=g.pad;font=g.font||'';
+   if(font){$('fontname').textContent='Загружен';$('clearfont').hidden=false}
+   $('music').setAttribute('aria-checked',String(!!g.music));
+   $('music').firstElementChild.textContent=g.music?'вкл':'выкл';
+   renders[0](g.hero?[g.hero]:[]);renders[1](await Promise.all(g.items.map(savedItem)));renders[2](g.bg?[g.bg]:[]);
+   currentId=editing||null;loading=false;main.inert=false;
+   save.textContent=editing?'сохранить изменения':'сохранить копию';
+   banner(editing?'Редактирование · Ссылка останется прежней.':'Копия · Исходная игра не изменится.');
+ }catch{
+   banner('Открой игру в личном чате с ботом через /start. Редактировать игру может только её автор.');
+   main.inert=false;
+   for(const el of main.querySelectorAll('input,textarea,button'))el.disabled=true
+ }
+}
+if(loading)restore();
+let savedRevision=-1;
+async function persist(share){
+ const g=config();if(!g)return;
+ const initData=window.Telegram?.WebApp?.initData;
+ if((!share||window.TelegramWebviewProxy||/tgWebAppData=/.test(location.hash))&&!initData)return msg('Открой конструктор в Telegram.');
+ const body=JSON.stringify({...g,initData,editId:currentId,owned:!share||!!editing||!!query.get('new')||!!copying});
+ if(body.length>6990000)return msg('Файлы слишком большие. Уменьши размер фона или шрифта.');
+ const v=rev;
+ save.disabled=$('share').disabled=true;
+ msg('Сохраняю…');
+ try{
+   if(!savedId||savedRevision!==v){
+     const res=await fetch(api+'/games',{method:'POST',headers:{'content-type':'application/json'},body});
+     if(res.status===403)return msg('Не удалось подтвердить профиль. Открой игру заново через /start в Telegram.');
+     if(!res.ok)throw Error();
+     const data=await res.json();
+     if(data.owned){currentId=data.id;save.textContent='сохранить изменения';banner('Игра сохранена. В чате бота отправь /games, чтобы открыть её снова.')}
+     savedId=data.id;canPrepare=data.canPrepare;savedRevision=v;
+   }
+   if(v!==rev)return msg('Есть новые изменения. Сохрани их ещё раз.');
+   if(!share)return msg('Сохранено ✓');
+   const url='https://varya018.github.io/gift-a-game/?game='+savedId;
+   selectFormat(null);$('url').value=url;$('send').href='https://t.me/share/url?url='+encodeURIComponent(url);
+   $('result').hidden=false;reveal()
+ }catch{msg('Не получилось сохранить игру. Попробуй ещё раз.')}
+ finally{save.disabled=$('share').disabled=false}
+}
+$('share').onclick=()=>persist(true);
+save.onclick=()=>persist(false);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('url').value);msg('Ссылка скопирована')}catch{$('url').select();msg('Скопируй выделенную ссылку')}}}
 class GameAudio{
  constructor(){this.muted=false;this.active=false;this.ctx=null;this.timer=null;this.note=0;}
